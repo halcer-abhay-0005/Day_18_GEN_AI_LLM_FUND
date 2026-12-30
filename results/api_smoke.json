@@ -1,0 +1,379 @@
+[
+  {
+    "label": "health",
+    "method": "GET",
+    "path": "/health",
+    "request_body": null,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "status": "ok",
+      "backend": "ollama",
+      "model": "qwen3:8b",
+      "api_key_configured": false,
+      "generation_defaults": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 256,
+        "seed": 42,
+        "num_ctx": 4096,
+        "stop": [],
+        "think": false
+      }
+    },
+    "request_id": "78ee23a17993"
+  },
+  {
+    "label": "settings (redacted)",
+    "method": "GET",
+    "path": "/settings",
+    "request_body": null,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "backend": "ollama",
+      "model": "qwen3:8b",
+      "base_url": "http://127.0.0.1:11434",
+      "embed_model": "nomic-embed-text:v1.5",
+      "timeout_s": 120.0,
+      "max_retries": 2,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 256,
+      "seed": 42,
+      "num_ctx": 4096,
+      "stop": [],
+      "think": false,
+      "price_in_per_mtok": 0.0,
+      "price_out_per_mtok": 0.0,
+      "log_path": "results/runs.jsonl",
+      "api_key": null
+    },
+    "request_id": "b340ef17bda3"
+  },
+  {
+    "label": "create ticket",
+    "method": "POST",
+    "path": "/tickets",
+    "request_body": {
+      "title": "VPN drops every hour",
+      "description": "Drops after 55 minutes, every hour.",
+      "priority": "high"
+    },
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "id": "TCK-0001",
+      "title": "VPN drops every hour",
+      "description": "Drops after 55 minutes, every hour.",
+      "priority": "high",
+      "status": "open",
+      "reporter_email": null,
+      "created_at": "2026-12-30T10:32:11+00:00"
+    },
+    "request_id": "0c9760f6b954"
+  },
+  {
+    "label": "list tickets",
+    "method": "GET",
+    "path": "/tickets",
+    "request_body": null,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "id": "TCK-0001",
+        "title": "VPN drops every hour",
+        "description": "Drops after 55 minutes, every hour.",
+        "priority": "high",
+        "status": "open",
+        "reporter_email": null,
+        "created_at": "2026-12-30T10:32:11+00:00"
+      }
+    ],
+    "request_id": "2bdc81b9338a"
+  },
+  {
+    "label": "get ticket",
+    "method": "GET",
+    "path": "/tickets/TCK-0001",
+    "request_body": null,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "id": "TCK-0001",
+      "title": "VPN drops every hour",
+      "description": "Drops after 55 minutes, every hour.",
+      "priority": "high",
+      "status": "open",
+      "reporter_email": null,
+      "created_at": "2026-12-30T10:32:11+00:00"
+    },
+    "request_id": "4db532b6279f"
+  },
+  {
+    "label": "unknown ticket",
+    "method": "GET",
+    "path": "/tickets/TCK-9999",
+    "request_body": null,
+    "status": 404,
+    "expected": 404,
+    "response": {
+      "error": "not_found",
+      "message": "ticket 'TCK-9999' does not exist",
+      "resource": "ticket",
+      "id": "TCK-9999",
+      "request_id": "1567f7c70e60"
+    },
+    "request_id": "1567f7c70e60"
+  },
+  {
+    "label": "missing field",
+    "method": "POST",
+    "path": "/tickets",
+    "request_body": {
+      "title": "Printer offline",
+      "priority": "low"
+    },
+    "status": 422,
+    "expected": 422,
+    "response": {
+      "error": "validation_error",
+      "message": "request body does not match the schema",
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "description"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ],
+      "request_id": "be99abf1c72c"
+    },
+    "request_id": "be99abf1c72c"
+  },
+  {
+    "label": "extra field",
+    "method": "POST",
+    "path": "/tickets",
+    "request_body": {
+      "title": "Printer offline",
+      "description": "Queue stuck.",
+      "priority": "low",
+      "severity": "urgent"
+    },
+    "status": 422,
+    "expected": 422,
+    "response": {
+      "error": "validation_error",
+      "message": "request body does not match the schema",
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "severity"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "type": "extra_forbidden"
+        }
+      ],
+      "request_id": "593de20a7829"
+    },
+    "request_id": "593de20a7829"
+  },
+  {
+    "label": "short title",
+    "method": "POST",
+    "path": "/tickets",
+    "request_body": {
+      "title": "ab",
+      "description": "Queue stuck."
+    },
+    "status": 422,
+    "expected": 422,
+    "response": {
+      "error": "validation_error",
+      "message": "request body does not match the schema",
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "title"
+          ],
+          "msg": "String should have at least 3 characters",
+          "type": "string_too_short"
+        }
+      ],
+      "request_id": "13fe144f9a3e"
+    },
+    "request_id": "13fe144f9a3e"
+  },
+  {
+    "label": "import: wrong schema (400, not 422)",
+    "method": "POST",
+    "path": "/tickets/import",
+    "request_body": {
+      "title": "Printer offline",
+      "priority": "urgent"
+    },
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "schema_error",
+      "message": "ticket payload does not match the expected schema",
+      "field": "ticket",
+      "details": {
+        "missing": [
+          "description"
+        ],
+        "unexpected": [],
+        "expected": [
+          "description",
+          "priority",
+          "title"
+        ]
+      },
+      "request_id": "825a7e69e8c8"
+    },
+    "request_id": "825a7e69e8c8"
+  },
+  {
+    "label": "import: valid",
+    "method": "POST",
+    "path": "/tickets/import",
+    "request_body": {
+      "title": "Printer offline",
+      "description": "Queue stuck on job 44.",
+      "priority": "high"
+    },
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "id": "TCK-0002",
+      "title": "Printer offline",
+      "description": "Queue stuck on job 44.",
+      "priority": "high",
+      "status": "open",
+      "reporter_email": null,
+      "created_at": "2026-12-30T10:32:11+00:00"
+    },
+    "request_id": "5e932dd72f4d"
+  },
+  {
+    "label": "empty prompt (400)",
+    "method": "POST",
+    "path": "/generate",
+    "request_body": {
+      "prompt": "   "
+    },
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "schema_error",
+      "message": "prompt must not be empty",
+      "field": "prompt",
+      "request_id": "7eaff19fff30"
+    },
+    "request_id": "7eaff19fff30"
+  },
+  {
+    "label": "max_tokens out of range (400)",
+    "method": "POST",
+    "path": "/generate",
+    "request_body": {
+      "prompt": "ping",
+      "max_tokens": 0
+    },
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "schema_error",
+      "message": "invalid generation parameters: max_tokens: Input should be greater than or equal to 1",
+      "field": "params",
+      "request_id": "1529886ce321"
+    },
+    "request_id": "1529886ce321"
+  },
+  {
+    "label": "wrong type (422)",
+    "method": "POST",
+    "path": "/generate",
+    "request_body": {
+      "prompt": "ping",
+      "temperature": "hot"
+    },
+    "status": 422,
+    "expected": 422,
+    "response": {
+      "error": "validation_error",
+      "message": "request body does not match the schema",
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "temperature"
+          ],
+          "msg": "Input should be a valid number, unable to parse string as a number",
+          "type": "float_parsing"
+        }
+      ],
+      "request_id": "da9950347adf"
+    },
+    "request_id": "da9950347adf"
+  },
+  {
+    "label": "real generation",
+    "method": "POST",
+    "path": "/generate",
+    "request_body": {
+      "prompt": "Reply with the single word: pong",
+      "max_tokens": 8,
+      "temperature": 0,
+      "seed": 42
+    },
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "text": "pong",
+      "model": "qwen3:8b",
+      "backend": "ollama",
+      "prompt_tokens": 23,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_s": 0.237,
+      "cost_usd": 0.0,
+      "run_id": "6411538c6783"
+    },
+    "request_id": "347c7f4a7d52"
+  },
+  {
+    "label": "deliberate bug (500, generic body)",
+    "method": "GET",
+    "path": "/demo/boom",
+    "request_body": null,
+    "status": 500,
+    "expected": 500,
+    "response": {
+      "error": "internal_error",
+      "message": "An internal error occurred. Quote the request id when contacting support.",
+      "request_id": "f242d5c9be9e"
+    },
+    "request_id": "f242d5c9be9e"
+  },
+  {
+    "label": "unknown route",
+    "method": "GET",
+    "path": "/nope",
+    "request_body": null,
+    "status": 404,
+    "expected": 404,
+    "response": {
+      "error": "not_found",
+      "message": "Not Found",
+      "request_id": "8da2cffac074"
+    },
+    "request_id": "8da2cffac074"
+  }
+]

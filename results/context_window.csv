@@ -1,0 +1,6 @@
+case,needle_position,prompt_tokens_actual,num_ctx,prompt_tokens_evaluated,dropped_tokens,needle_found,completion_tokens,latency_s,output
+fits,end,1234,4096,1250,0,True,8,12.5,KIWI-7419
+fits,start,1197,4096,1213,0,True,8,12.47,KIWI-7419
+truncated,end,9033,4096,2050,6983,True,8,1.43,KIWI-7419
+truncated,start,8995,4096,2050,6945,False,3,22.28,46
+truncated,start,8995,8192,4098,4897,False,3,54.35,34

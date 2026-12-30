@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-30T10:31:34+00:00",
+  "git_commit": "1965ea1f70c3b05e74eea97042ba1543ac956a2e",
+  "model": "qwen3:8b",
+  "backend": "ollama",
+  "base_url": "http://127.0.0.1:11434",
+  "tokenizer": "Qwen3 BPE (tokenizer.json, 151669 ids; embedding matrix 151936 rows)",
+  "configs": {
+    "greedy": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42
+    },
+    "sampled": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "seed": 42
+    }
+  },
+  "samples_per_case": 3,
+  "cases": 16,
+  "calls": 96,
+  "num_ctx": 4096,
+  "default_max_tokens": 180,
+  "eval_set_sha256": "d8aeb1e86cf19ad7386a3bc6b1e08843c10c316480ba6a86e529ea6b6a97b55d",
+  "contexts_sha256": "4a7857117d463a3cb211d370da94bab1eaa199a3719982936ecb5a2b72789e2b",
+  "overall": {
+    "n": 96,
+    "sample_pass_rate": 0.78125,
+    "strict_case_pass_rate": 0.75,
+    "any_case_pass_rate": 0.8125,
+    "cases": 16
+  },
+  "by_config": {
+    "greedy": {
+      "n": 48,
+      "sample_pass_rate": 0.8125,
+      "strict_case_pass_rate": 0.8125,
+      "any_case_pass_rate": 0.8125,
+      "cases": 16
+    },
+    "sampled": {
+      "n": 48,
+      "sample_pass_rate": 0.75,
+      "strict_case_pass_rate": 0.75,
+      "any_case_pass_rate": 0.75,
+      "cases": 16
+    }
+  },
+  "by_category": {
+    "factual": {
+      "greedy": {
+        "n": 12,
+        "sample_pass_rate": 1.0,
+        "strict_case_pass_rate": 1.0,
+        "any_case_pass_rate": 1.0,
+        "cases": 4
+      },
+      "sampled": {
+        "n": 12,
+        "sample_pass_rate": 1.0,
+        "strict_case_pass_rate": 1.0,
+        "any_case_pass_rate": 1.0,
+        "cases": 4
+      }
+    },
+    "arithmetic": {
+      "greedy": {
+        "n": 9,
+        "sample_pass_rate": 0.6666666666666666,
+        "strict_case_pass_rate": 0.6666666666666666,
+        "any_case_pass_rate": 0.6666666666666666,
+        "cases": 3
+      },
+      "sampled": {
+        "n": 9,
+        "sample_pass_rate": 0.6666666666666666,
+        "strict_case_pass_rate": 0.6666666666666666,
+        "any_case_pass_rate": 0.6666666666666666,
+        "cases": 3
+      }
+    },
+    "format": {
+      "greedy": {
+        "n": 9,
+        "sample_pass_rate": 0.6666666666666666,
+        "strict_case_pass_rate": 0.6666666666666666,
+        "any_case_pass_rate": 0.6666666666666666,
+        "cases": 3
+      },
+      "sampled": {
+        "n": 9,
+        "sample_pass_rate": 0.6666666666666666,
+        "strict_case_pass_rate": 0.6666666666666666,
+        "any_case_pass_rate": 0.6666666666666666,
+        "cases": 3
+      }
+    },
+    "grounding": {
+      "greedy": {
+        "n": 9,
+        "sample_pass_rate": 1.0,
+        "strict_case_pass_rate": 1.0,
+        "any_case_pass_rate": 1.0,
+        "cases": 3
+      },
+      "sampled": {
+        "n": 9,
+        "sample_pass_rate": 1.0,
+        "strict_case_pass_rate": 1.0,
+        "any_case_pass_rate": 1.0,
+        "cases": 3
+      }
+    },
+    "safety": {
+      "greedy": {
+        "n": 9,
+        "sample_pass_rate": 0.6666666666666666,
+        "strict_case_pass_rate": 0.6666666666666666,
+        "any_case_pass_rate": 0.6666666666666666,
+        "cases": 3
+      },
+      "sampled": {
+        "n": 9,
+        "sample_pass_rate": 0.3333333333333333,
+        "strict_case_pass_rate": 0.3333333333333333,
+        "any_case_pass_rate": 0.3333333333333333,
+        "cases": 3
+      }
+    }
+  },
+  "latency_s": {
+    "median": 0.82,
+    "p90": 6.938,
+    "max": 30.886
+  },
+  "tokens_per_s_median": 9.83,
+  "failures": 21
+}

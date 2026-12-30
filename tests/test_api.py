@@ -157,6 +157,7 @@ def test_internal_error_is_500_and_leaks_nothing(client: TestClient):
     body = response.json()
     assert body["error"] == "internal_error"
     assert body["request_id"]
+    assert response.headers["x-request-id"] == body["request_id"]
     text = response.text
     for leaked in ("Traceback", "db.py", "synthetic failure", "not-a-real-secret", "RuntimeError"):
         assert leaked not in text

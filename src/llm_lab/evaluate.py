@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 from llm_lab.evalset import CATEGORIES, EvalCase, score_output  # noqa: E402
 from llm_lab.wrapper import InferenceWrapper  # noqa: E402

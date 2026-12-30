@@ -139,7 +139,7 @@ def main() -> int:
     add = lines.append
     add("# Controlled generation — what each setting actually does")
     add("")
-    add(f"Model `{settings.model}` (Ollama, `think=false` unless stated), 27 calls, local machine. "
+    add(f"Model `{settings.model}` (Ollama, `think=false` unless stated), {len(rows)} calls, local machine. "
         f"Median latency {statistics.median(latencies):.1f} s, median decode {statistics.median(tokens_per_s):.1f} tokens/s.")
     add("")
     add("Every response below is verbatim. The prompts and seeds are in `scripts/controlled_generation.py`.")

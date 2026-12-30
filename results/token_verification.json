@@ -1,0 +1,22 @@
+{
+  "english-policy": {
+    "local": 37,
+    "raw": 37,
+    "chat": 53
+  },
+  "python-code": {
+    "local": 54,
+    "raw": 54,
+    "chat": 70
+  },
+  "hindi-devanagari": {
+    "local": 54,
+    "raw": 54,
+    "chat": 70
+  },
+  "emoji": {
+    "local": 15,
+    "raw": 15,
+    "chat": 31
+  }
+}

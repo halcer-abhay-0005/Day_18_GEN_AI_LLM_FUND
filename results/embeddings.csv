@@ -1,0 +1,9 @@
+label,text,dim,norm,cos_paraphrase-a,cos_paraphrase-b,cos_opposite-a,cos_opposite-b,cos_unrelated-a,cos_unrelated-b,cos_hindi-refund,cos_code-snippet
+paraphrase-a,I would like my money back for this order.,768,1.0,1.0,0.7377,0.5899,0.543,0.4,0.4751,0.4375,0.6021
+paraphrase-b,Please refund the payment for my purchase.,768,1.0,0.7377,1.0,0.6944,0.6654,0.3581,0.4798,0.411,0.6577
+opposite-a,The refund request was approved.,768,1.0,0.5899,0.6944,1.0,0.8455,0.3826,0.4637,0.4234,0.6548
+opposite-b,The refund request was rejected.,768,1.0,0.543,0.6654,0.8455,1.0,0.3609,0.496,0.3716,0.6395
+unrelated-a,The database replication lag exceeded two seconds.,768,1.0,0.4,0.3581,0.3826,0.3609,1.0,0.413,0.373,0.355
+unrelated-b,My password reset email never arrived.,768,1.0,0.4751,0.4798,0.4637,0.496,0.413,1.0,0.3269,0.4508
+hindi-refund,कृपया मेरा पैसा वापस करें।,768,1.0,0.4375,0.411,0.4234,0.3716,0.373,0.3269,1.0,0.3831
+code-snippet,def refund(amount): return amount * 0.88,768,1.0,0.6021,0.6577,0.6548,0.6395,0.355,0.4508,0.3831,1.0

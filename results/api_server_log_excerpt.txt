@@ -1,0 +1,17 @@
+# Excerpt from results/api_server.log (the full file is git-ignored).
+# One deliberate 500: the traceback is logged server-side with the request id;
+# the client received only {error, message, request_id} (see results/api_smoke.md).
+
+internal error request_id=f242d5c9be9e
+Traceback (most recent call last):
+  File ".venv/lib/python3.15/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File ".venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File ".venv/lib/python3.15/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+    ...
+
+RuntimeError: synthetic failure: db password=not-a-real-secret path=/srv/app/db.py
+
+INFO:     127.0.0.1:54454 - "GET /demo/boom HTTP/1.1" 500 Internal Server Error

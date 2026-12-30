@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 PORT ?= 8018
 
-.PHONY: setup tokenizer evalset tokens embed controls context eval api smoke test all clean
+.PHONY: setup tokenizer evalset tokens embed controls context eval report api smoke test all clean
 
 setup:
 	python3 -m venv .venv
@@ -34,6 +34,10 @@ context:
 eval:
 	mkdir -p results
 	$(PY) scripts/run_eval.py 2>&1 | tee results/eval_log.txt
+
+# Regenerate eval_summary.md / eval_meta.json / chart from recorded samples.
+report:
+	$(PY) scripts/report_eval.py
 
 api:
 	$(PY) scripts/serve.py --port $(PORT)

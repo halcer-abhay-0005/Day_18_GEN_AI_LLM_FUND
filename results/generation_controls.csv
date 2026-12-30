@@ -1,0 +1,56 @@
+experiment,temperature,top_p,seed,max_tokens,stop,think,prompt_tokens,completion_tokens,finish_reason,latency_s,tokens_per_s,output
+temperature-sweep,0.0,1.0,42,120,,False,33,85,stop,12.668,11.02,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Scalability and performance**: Cloud providers offer flexible scaling and optimized performance, ensuring the database can grow with the startup’s needs.  
+- **Enhanced security and compliance**: Managed services often include built-in security features and compliance certifications, reducing the risk of data breaches."
+temperature-sweep,0.5,1.0,42,120,,False,33,75,stop,6.604,11.54,"- **Reduced operational overhead**: Managed databases handle maintenance, backups, and updates, freeing developers to focus on core product development.  
+- **Improved scalability and performance**: Cloud providers optimize database performance and scale resources automatically to meet demand.  
+- **Enhanced security and compliance**: Managed services offer built-in security features and compliance certifications, reducing the risk of data breaches."
+temperature-sweep,0.9,1.0,42,120,,False,33,50,stop,4.334,11.8,"- **Reduces operational complexity** by offloading database management tasks to experts.  
+- **Improves reliability and security** with built-in features and regular updates.  
+- **Scales efficiently** with cloud-native capabilities tailored for growing startups."
+temperature-sweep,1.3,1.0,42,120,,False,33,53,stop,4.6,11.76,"- **Reduces operational complexity** by offloading database management tasks to experts.  
+- **Improves reliability and security** with built-in features and regular updates.  
+- **Scales efficiently** with pay-as-you-go models that adapt to growing needs."
+determinism,0.0,1.0,42,60,,False,27,27,stop,2.743,12.02,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+determinism,0.0,1.0,42,60,,False,27,27,stop,2.351,11.97,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+determinism,0.0,1.0,42,60,,False,27,27,stop,2.55,11.0,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+determinism,0.0,1.0,42,60,,False,27,27,stop,2.506,11.22,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+determinism,0.0,1.0,42,60,,False,27,27,stop,2.513,11.23,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+seed-control,0.9,1.0,42,60,,False,27,27,stop,2.368,11.88,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+seed-control,0.9,1.0,42,60,,False,27,27,stop,2.404,11.72,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with many parameters."
+seed-control,0.9,1.0,7,60,,False,27,28,stop,2.555,11.38,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with billions of parameters."
+seed-control,0.9,1.0,7,60,,False,27,28,stop,2.656,10.97,"LLM inference is expensive because it requires significant computational resources to process and generate each response, especially for large models with billions of parameters."
+top-p,0.9,0.1,42,120,,False,33,85,stop,8.103,10.64,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Scalability and performance**: Cloud providers offer flexible scaling and optimized performance, ensuring the database can grow with the startup’s needs.  
+- **Enhanced security and compliance**: Managed services often include built-in security features and compliance certifications, reducing the risk of data breaches."
+top-p,0.9,0.1,42,120,,False,33,85,stop,8.06,10.68,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Scalability and performance**: Cloud providers offer flexible scaling and optimized performance, ensuring the database can grow with the startup’s needs.  
+- **Enhanced security and compliance**: Managed services often include built-in security features and compliance certifications, reducing the risk of data breaches."
+top-p,0.9,0.5,42,120,,False,33,79,stop,7.263,11.03,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Improved security and compliance**: Providers offer built-in security features and compliance certifications, reducing the risk of data breaches.  
+- **Scalability and performance**: Managed services automatically scale resources to meet demand, ensuring consistent performance as the startup grows."
+top-p,0.9,0.5,42,120,,False,33,79,stop,6.908,11.61,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Improved security and compliance**: Providers offer built-in security features and compliance certifications, reducing the risk of data breaches.  
+- **Scalability and performance**: Managed services automatically scale resources to meet demand, ensuring consistent performance as the startup grows."
+top-p,0.9,1.0,42,120,,False,33,50,stop,4.377,11.69,"- **Reduces operational complexity** by offloading database management tasks to experts.  
+- **Improves reliability and security** with built-in features and regular updates.  
+- **Scales efficiently** with cloud-native capabilities tailored for growing startups."
+top-p,0.9,1.0,42,120,,False,33,50,stop,4.443,11.51,"- **Reduces operational complexity** by offloading database management tasks to experts.  
+- **Improves reliability and security** with built-in features and regular updates.  
+- **Scales efficiently** with cloud-native capabilities tailored for growing startups."
+max-tokens,0.0,1.0,42,12,,False,33,12,length,1.142,11.53,"- **Reduced operational overhead**: Managed databases handle maintenance,"
+max-tokens,0.0,1.0,42,120,,False,33,85,stop,8.113,10.61,"- **Reduced operational overhead**: Managed databases handle maintenance, updates, and backups, allowing the team to focus on core business functions.  
+- **Scalability and performance**: Cloud providers offer flexible scaling and optimized performance, ensuring the database can grow with the startup’s needs.  
+- **Enhanced security and compliance**: Managed services often include built-in security features and compliance certifications, reducing the risk of data breaches."
+stop-sequences,0.0,1.0,42,160,,False,34,133,stop,12.954,10.56,"Caching helps an API by reducing the load on the server and improving response times. When a request is made to an API, the cached data can be retrieved quickly instead of querying the database or processing the request from scratch. This not only speeds up the response but also reduces the amount of computational resources needed, leading to better performance and scalability.
+
+Another benefit of caching is that it enhances the user experience by providing faster and more consistent responses. Users are less likely to experience delays or errors when data is readily available in the cache. Additionally, caching can help manage traffic spikes by serving cached content during high demand, ensuring the API remains responsive even under heavy load."
+stop-sequences,0.0,1.0,42,160,"
+
+",False,34,69,stop,6.676,10.51,"Caching helps an API by reducing the load on the server and improving response times. When a request is made to an API, the cached data can be retrieved quickly instead of querying the database or external services. This not only speeds up the response but also reduces the amount of data that needs to be processed, leading to better performance and scalability."
+thinking,0.0,1.0,42,120,,False,35,120,length,12.159,10.46,"**Likely Cause:**  
+The VPN connection is dropping every hour due to **idle timeout settings** on the server or client side. Many VPN services or network devices have idle timeout configurations that terminate the connection after a period of inactivity to conserve resources or comply with security policies.
+
+**Check to Run:**  
+Check the **idle timeout settings** on both the client and server. Look for configurations related to ""idle timeout,"" ""keepalive,"" or ""session timeout"" in the VPN server settings or client configuration. If the timeout is set to one hour, that would explain the recurring disconnections."
+thinking,0.0,1.0,42,200,,True,29,200,length,19.702,10.25,

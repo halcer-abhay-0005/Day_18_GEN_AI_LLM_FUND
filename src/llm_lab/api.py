@@ -160,12 +160,9 @@ def create_app(
         request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
         request.state.request_id = request_id
         started = time.perf_counter()
-        try:
-            response = await call_next(request)
-        except Exception:
-            # The 500 handler logs the traceback with the same request id; do not
-            # log it twice. Re-raise so Starlette's error middleware can answer.
-            raise
+        # Unhandled exceptions propagate to the 500 handler, which logs the
+        # traceback once with this same request id; do not log it twice here.
+        response = await call_next(request)
         elapsed_ms = (time.perf_counter() - started) * 1000
         response.headers["X-Request-ID"] = request_id
         logger.info(
@@ -179,34 +176,36 @@ def create_app(
         return response
 
     # ------------------------------------------------------------- handlers
+    def _rid(request: Request) -> str | None:
+        return getattr(request.state, "request_id", None)
+
+    def _error(status: int, payload: dict[str, Any], request: Request, headers: dict[str, str] | None = None) -> JSONResponse:
+        """One error shape, always carrying the request id in body and header."""
+        merged = {"X-Request-ID": _rid(request) or "", **(headers or {})}
+        return JSONResponse(status_code=status, content={**payload, "request_id": _rid(request)}, headers=merged)
+
     @app.exception_handler(SchemaError)
     async def schema_error_handler(request: Request, exc: SchemaError) -> JSONResponse:
-        logger.info("schema error request_id=%s: %s", getattr(request.state, "request_id", "?"), exc.message)
-        return JSONResponse(status_code=400, content={**exc.to_dict(), "request_id": getattr(request.state, "request_id", None)})
+        logger.info("schema error request_id=%s: %s", _rid(request), exc.message)
+        return _error(400, exc.to_dict(), request)
 
     @app.exception_handler(NotFoundError)
     async def not_found_handler(request: Request, exc: NotFoundError) -> JSONResponse:
-        return JSONResponse(status_code=404, content={**exc.to_dict(), "request_id": getattr(request.state, "request_id", None)})
+        return _error(404, exc.to_dict(), request)
 
     @app.exception_handler(BackendError)
     async def backend_error_handler(request: Request, exc: BackendError) -> JSONResponse:
-        logger.warning("backend error request_id=%s: %s", getattr(request.state, "request_id", "?"), exc.message)
-        return JSONResponse(
-            status_code=502,
-            content={**exc.to_dict(), "request_id": getattr(request.state, "request_id", None)},
-        )
+        logger.warning("backend error request_id=%s: %s", _rid(request), exc.message)
+        return _error(502, exc.to_dict(), request)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         """Keep one error shape, including for framework 404/405 responses."""
         slug = {404: "not_found", 405: "method_not_allowed"}.get(exc.status_code, "http_error")
-        return JSONResponse(
-            status_code=exc.status_code,
-            content={
-                "error": slug,
-                "message": str(exc.detail),
-                "request_id": getattr(request.state, "request_id", None),
-            },
+        return _error(
+            exc.status_code,
+            {"error": slug, "message": str(exc.detail)},
+            request,
             headers=getattr(exc, "headers", None),
         )
 
@@ -216,27 +215,26 @@ def create_app(
             {"loc": list(err.get("loc", [])), "msg": err.get("msg"), "type": err.get("type")}
             for err in exc.errors()
         ]
-        return JSONResponse(
-            status_code=422,
-            content={
+        return _error(
+            422,
+            {
                 "error": "validation_error",
                 "message": "request body does not match the schema",
                 "detail": detail,
-                "request_id": getattr(request.state, "request_id", None),
             },
+            request,
         )
 
     @app.exception_handler(Exception)
     async def unhandled_handler(request: Request, exc: Exception) -> JSONResponse:
-        request_id = getattr(request.state, "request_id", None)
-        logger.exception("internal error request_id=%s", request_id)
-        return JSONResponse(
-            status_code=500,
-            content={
+        logger.exception("internal error request_id=%s", _rid(request))
+        return _error(
+            500,
+            {
                 "error": "internal_error",
                 "message": "An internal error occurred. Quote the request id when contacting support.",
-                "request_id": request_id,
             },
+            request,
         )
 
     # ------------------------------------------------------------ endpoints
