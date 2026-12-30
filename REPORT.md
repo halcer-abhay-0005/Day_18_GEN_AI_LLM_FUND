@@ -6,8 +6,8 @@
 - **Model:** `qwen3:8b` (Q4_K_M, 8.2 B, Ollama 0.40.26, local)
 - **Tokenizer:** Qwen3 byte-level BPE, 151,669 ids (`models/qwen3_tokenizer.json`, SHA-256 `aeb1330…`)
 - **Repository URL:** paste after upload
-- **Commits:** `1965ea1` froze the eval set before the first call; the
-  results/docs commit(s) follow it in `git log`
+- **Latest Commit:** `2f04372` 
+  
 
 ## Topics learned
 
