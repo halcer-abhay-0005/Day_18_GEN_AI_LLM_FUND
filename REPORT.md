@@ -5,8 +5,9 @@
 - **Date:** 2026-12-30
 - **Model:** `qwen3:8b` (Q4_K_M, 8.2 B, Ollama 0.40.26, local)
 - **Tokenizer:** Qwen3 byte-level BPE, 151,669 ids (`models/qwen3_tokenizer.json`, SHA-256 `aeb1330…`)
-- **Repository URL:** add after upload
-- **Latest commit:** `1965ea1` froze the eval set before the first call; the results/docs commit follows it
+- **Repository URL:** paste after upload
+- **Commits:** `1965ea1` froze the eval set before the first call; the
+  results/docs commit(s) follow it in `git log`
 
 ## Topics learned
 
@@ -65,7 +66,9 @@ stay in the log.
 
 ## Tests and experiment results
 
-**Tests:** `105 passed in 0.9s` (saved in `results/test_output.txt`).
+**Tests:** `105 passed in ~1s` (saved in `results/test_output.txt`). Verified
+again from a clean `git archive` (no `.env`, no caches): 105 passed, and
+`scripts/report_eval.py` rebuilt the report from the committed samples.
 
 **Tokenization** (`results/token_report.md`): Qwen3 counts matched Ollama's
 `prompt_eval_count` exactly on all four verification samples (37/37, 54/54,

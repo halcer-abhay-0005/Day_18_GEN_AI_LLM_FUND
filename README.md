@@ -185,7 +185,7 @@ Details: `docs/fastapi_errors.md`.
 ## Tests
 
 ```
-105 passed in 0.9s
+105 passed in ~1s
 ```
 
 No test touches the network: the backend is faked. Coverage includes config

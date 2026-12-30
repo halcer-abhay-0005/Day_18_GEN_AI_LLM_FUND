@@ -86,7 +86,7 @@ the one carrying the request id.)
 
 ## What the smoke test proves
 
-`scripts/api_smoke.py` runs against a real uvicorn process and records 18
+`scripts/api_smoke.py` runs against a real uvicorn process and records 17
 request/response pairs, including:
 
 - 201 with a `Location` header,
